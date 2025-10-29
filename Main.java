@@ -1,24 +1,31 @@
-package tp3;
-
+package tp2;
 import java.util.Scanner;
+public class Rectangle {
+	private double longueur ;
+	private double largeur;
+	public Rectangle(double longueur,double largeur) {
+		this.longueur=longueur;
+		this.largeur=largeur;
+	} 
+    public double surface() {
+		return largeur*longueur;
+	}
+	public void afficher() {
+		System.out.println("la surface de votre rectangle de "+longueur+" longueur et de "+largeur+" largeur est "+surface());
+	}
+	}
 
 public class Main {
-public static boolean check(int n) {
-	return n%2==0;
-}
-public static int saisi() {
-	Scanner sc=new Scanner(System.in);
-	System.out.println("entrer un nombre:");
-	if(sc.hasNextInt()){
-		int n=sc.nextInt();
-		return n;
-	}else { System.out.println("n'est pas entier:");
-	return 0;
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		System.out.println("entrer  longueur:");
+		double lo=sc.nextDouble();
+		System.out.println("entrer largeur:");
+		double la=sc.nextDouble();
+		Rectangle r=new Rectangle(lo,la);
+		r.afficher();
 	}
-}
-public static void main(String[] args) {
-	int m=saisi();
-	if(check(m)) System.out.println(m+" est pair");
-	else System.out.println(m+" est impair");
-}
+
+
+
 }
